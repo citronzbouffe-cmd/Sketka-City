@@ -1,0 +1,40 @@
+{
+  "name": "sketka-city",
+  "version": "2.1.0",
+  "description": "SKETKA CITY 3D",
+  "author": "696 MUSIC",
+  "main": "main.js",
+  "scripts": {
+    "dist": "electron-builder --win nsis --x64 --ia32"
+  },
+  "dependencies": {
+    "three": "0.160.1"
+  },
+  "devDependencies": {
+    "electron": "39.2.7",
+    "electron-builder": "26.0.12"
+  },
+  "build": {
+    "appId": "com.sketka.city",
+    "productName": "SKETKA CITY",
+    "files": [
+      "main.js",
+      "index.html",
+      "node_modules/three/build/**/*",
+      "icon.ico"
+    ],
+    "win": {
+      "target": "nsis",
+      "artifactName": "Sketka-City-${version}-${arch}.${ext}",
+      "icon": "icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "installerIcon": "icon.ico",
+      "uninstallerIcon": "icon.ico",
+      "installerHeaderIcon": "icon.ico"
+    }
+  }
+}
